@@ -1,0 +1,170 @@
+
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Restaurant Dashboard</title>
+    <link rel="stylesheet" href="/static/css/style.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">S</div>
+        <div>
+          <h2>Smart Restaurant</h2>
+          <span>AI Monitoring System</span>
+        </div>
+      </div>
+
+      <nav>
+        <a class="nav-item active" href="/">▦ Dashboard</a>
+        <a class="nav-item" href="#monitoring">◉ Monitoring Meja</a>
+        <a class="nav-item" href="#statistics">▤ Statistik</a>
+        <a class="nav-item" href="#history">◷ Riwayat Aktivitas</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span class="online-dot"></span>
+        Sistem Monitoring Aktif
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Monitoring kondisi meja secara real-time</p>
+        </div>
+
+        <div class="system-status">
+          <span class="online-dot" id="camera-indicator"></span>
+          <span id="camera-status">Menghubungkan...</span>
+        </div>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span>Total Meja</span>
+          <h2 id="total-meja">0</h2>
+          <small>Meja terdeteksi</small>
+        </div>
+
+        <div class="stat-card occupied">
+          <span>Meja Terisi</span>
+          <h2 id="meja-terisi">0</h2>
+          <small>Sedang digunakan</small>
+        </div>
+
+        <div class="stat-card available">
+          <span>Meja Tersedia</span>
+          <h2 id="meja-tersedia">0</h2>
+          <small>Siap digunakan</small>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel video-panel">
+          <div class="panel-header">
+            <div>
+              <h3>Live Camera Monitoring</h3>
+              <p>Deteksi meja menggunakan AI YOLO</p>
+            </div>
+            <span class="live-badge">● LIVE</span>
+          </div>
+
+          <div class="video-container">
+            <img src="/video_feed" alt="Live Camera" />
+          </div>
+        </div>
+
+        <div class="panel table-panel" id="monitoring">
+          <div class="panel-header">
+            <div>
+              <h3>Monitoring Meja</h3>
+              <p>Status setiap meja secara langsung</p>
+            </div>
+          </div>
+
+          <div class="table-summary">
+            <div>
+              <span id="summary-occupied">0</span>
+              <small>Terisi</small>
+            </div>
+            <div>
+              <span id="summary-available">0</span>
+              <small>Tersedia</small>
+            </div>
+            <div>
+              <span id="summary-observing">0</span>
+              <small>Mengamati</small>
+            </div>
+          </div>
+
+          <div id="table-list" class="table-list">
+            <p class="empty-state">Menunggu data deteksi AI...</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="content-section" id="statistics">
+        <div class="section-heading">
+          <div>
+            <h2>Statistik Monitoring</h2>
+            <p>Ringkasan kondisi meja restoran saat ini.</p>
+          </div>
+        </div>
+
+        <div class="statistics-grid">
+          <div class="stat-card">
+            <small>Total Meja</small>
+            <h3 id="stat-total">0</h3>
+          </div>
+          <div class="stat-card">
+            <small>Meja Terisi</small>
+            <h3 id="stat-occupied">0</h3>
+          </div>
+          <div class="stat-card">
+            <small>Meja Tersedia</small>
+            <h3 id="stat-available">0</h3>
+          </div>
+          <div class="stat-card">
+            <small>Dalam Pengamatan</small>
+            <h3 id="stat-observing">0</h3>
+          </div>
+        </div>
+
+        <div class="occupancy-card">
+          <div class="occupancy-heading">
+            <strong>Tingkat Okupansi</strong>
+            <strong id="stat-rate">0%</strong>
+          </div>
+          <div class="occupancy-track">
+            <div id="occupancy-bar"></div>
+          </div>
+          <p>
+            Kondisi restoran:
+            <strong id="restaurant-condition">Menunggu data</strong>
+          </p>
+        </div>
+      </section>
+
+      <section class="content-section" id="history">
+        <div class="section-heading">
+          <div>
+            <h2>Riwayat Aktivitas</h2>
+            <p>Catatan perubahan status meja selama monitoring berjalan.</p>
+          </div>
+        </div>
+
+        <div id="status-history" class="history-list">
+          <p class="empty-state">Belum ada riwayat aktivitas.</p>
+        </div>
+      </section>
+
+      <footer>Smart Restaurant · AI-Based Table Monitoring System</footer>
+    </main>
+
+    <script src="/static/js/app.js"></script>
+  </body>
+</html>
